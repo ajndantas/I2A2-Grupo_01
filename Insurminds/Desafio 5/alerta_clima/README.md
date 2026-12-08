@@ -40,7 +40,7 @@ O projeto está implantado e disponível para testes em tempo real na infraestru
 
 ## ☁️ Infraestrutura e Deploy (GCP)
 
-O deploy é automatizado via **GitHub Actions**, disparado a cada push na branch `master` que afete o diretório do projeto:
+O deploy é automatizado via **[GitHub Actions](https://github.com/ajndantas/I2A2-Grupo_01/blob/master/.github/workflows/docker-image-alerta_clima.yml)**, disparado a cada push na branch `master` que afete o diretório do projeto:
 
 1. Build da imagem **Docker** e push para o **GitHub Container Registry (GHCR)**.
 2. Encaminhamento da imagem da **GHCR** para o **Artifact Register** na **GCP**.

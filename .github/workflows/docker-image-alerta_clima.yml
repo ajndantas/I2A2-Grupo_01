@@ -7,7 +7,9 @@ on:
       - 'Insurminds/Desafio 5/alerta_clima/app/**'
       - 'Insurminds/Desafio 5/alerta_clima/frontend/**'
       - 'Insurminds/Desafio 5/alerta_clima/Dockerfile'
-      - 'Insurminds/Desafio 5/alerta_clima/requirements.txt'        
+      - 'Insurminds/Desafio 5/alerta_clima/requirements.txt'
+
+    workflow_dispatch: # Permite que o workflow seja disparado manualmente na aba Actions do GitHub        
 
 env:
   PROJECT_ID: n8n-meus-ensinamentos   # Substitua pelo ID do seu projeto no GCP
