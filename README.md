@@ -42,6 +42,8 @@ Aplicação de FAQ inteligente voltada para segurados, que responde perguntas fr
 
 🌐 **[Acesse a Demonstração Ativa](https://agente-chatbotseguro-574973424283.us-central1.run.app)** | 📂 **[Repositório do Código](<https://github.com/ajndantas/I2A2-Grupo_01/tree/master/Insurminds/Desafio%202#-agente-inteligente-chatbot-seguro>)**
 
+![1796744270066](image/README/1796744270066.png)
+
 ---
 
 ## 🧾 Agente de Documentos Fiscais (NF-e)

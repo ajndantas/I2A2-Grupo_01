@@ -25,6 +25,8 @@ O projeto está implantado e disponível para testes em tempo real na infraestru
 
 🔗 **[Acessar Demo do Agente Chatbot Seguro](https://agente-chatbotseguro-574973424283.us-central1.run.app)**
 
+![1796744233083](image/README/1796744233083.png)
+
 ---
 
 ## 📜 Código Fonte Principal
@@ -103,7 +105,7 @@ Instale as dependências:
 
 ### Linux / macOS
 
-[requirements.txt](<https://github.com/ajndantas/I2A2-Grupo_01/blob/master/Insurminds/Desafio%202/agente_chatbotseguro/Scripts/requirements.txt "https://github.com/ajndantas/I2A2-Grupo_01/blob/master/Insurminds/Desafio%202/agente_chatbotseguro/Scripts/requirements.txt">)
+[requirements.txt](<https://github.com/ajndantas/I2A2-Grupo_01/blob/master/Insurminds/Desafio%202/agente_chatbotseguro/Scripts/requirements.txt >)
 
 ```bash
 pip install -r requirements.txt
@@ -111,7 +113,7 @@ pip install -r requirements.txt
 
 ### Windows
 
-[requirements_windows.txt](<https://github.com/ajndantas/I2A2-Grupo_01/blob/master/Insurminds/Desafio%202/agente_chatbotseguro/Scripts/requirements_windows.txt "https://github.com/ajndantas/I2A2-Grupo_01/blob/master/Insurminds/Desafio%202/agente_chatbotseguro/Scripts/requirements_windows.txt">)
+[requirements_windows.txt](<https://github.com/ajndantas/I2A2-Grupo_01/blob/master/Insurminds/Desafio%202/agente_chatbotseguro/Scripts/requirements_windows.txt >)
 
 ```
 1     pip install -r requirements_windows.txt
