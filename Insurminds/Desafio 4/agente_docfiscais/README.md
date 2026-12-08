@@ -11,6 +11,9 @@ Este projeto usa **Inteligência Artificial (LLMs)** com **LangChain**, **OpenAI
 Sem instalar nada:
 👉 [Acesse a versão online](https://agente-nfs-574973424283.us-central1.run.app)
 
+
+![1796742209929](image/README/1796742209929.png)
+
 ---
 
 ## Tecnologias Utilizadas
