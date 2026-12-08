@@ -21,6 +21,8 @@ O projeto está implantado e disponível para testes em tempo real na infraestru
 
 🔗 **[Acessar Demo do Alerta Clima](https://alerta-clima-574973424283.us-central1.run.app/)**
 
+![1796742939361](image/README/1796742939361.png)
+
 ---
 
 ## Tecnologias Utilizadas

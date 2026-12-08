@@ -28,6 +28,8 @@ Aplicação web que fornece **previsão meteorológica atual e dos próximos 7 d
 
 🌐 **[Acesse a Demonstração Ativa](https://alerta-clima-574973424283.us-central1.run.app/)** | 📂 **[Repositório do Código](<https://github.com/ajndantas/I2A2-Grupo_01/blob/master/Insurminds/Desafio%205/alerta_clima/README.md#%EF%B8%8F-alerta-clima>)**
 
+![1796742856584](image/README/1796742856584.png)
+
 ---
 
 ## 🤖 Agente Inteligente Chatbot Seguro
@@ -51,6 +53,8 @@ Aplicação inteligente que combina **OCR e Modelos de Linguagem (LLMs)** para i
 * **🧠 Tecnologias:** ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![LangChain](https://img.shields.io/badge/LangChain-1C3C3A?style=flat-square&logo=langchain&logoColor=white) ![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&logo=google-cloud&logoColor=white) `HTML5/CSS3/JS`,`HTML5/CSS3/JS, Tesseract OCR`, `Pandas`.
 
 🌐 **[Acesse a Demonstração Ativa](https://agente-nfs-574973424283.us-central1.run.app)** | 📂 **[Repositório do Código](<https://github.com/ajndantas/I2A2-Grupo_01/blob/master/Insurminds/Desafio%204/agente_docfiscais/README.md>)**
+
+![1796742754472](image/README/1796742754472.png)
 
 ---
 
