@@ -2,7 +2,7 @@
 
 ## 🛠️ O que este projeto faz
 
-Aplicação web que fornece **previsão do tempo atual e dos próximos 7 dias** para qualquer cidade informada pelo usuário, além de **alertas meteorológicos inteligentes** gerados por IA sempre que há condições de risco (tempestades, chuva forte, nevoeiro, neve, granizo, etc).
+Aplicação web que fornece **previsão do tempo atual e dos próximos 7 dias** para qualquer cidade informada pelo usuário, **[por meio de consulta a API da OpenMeteo](https://open-meteo.com/)**, além de **alertas meteorológicos inteligentes gerados por IA** sempre que há condições de risco (tempestades, chuva forte, nevoeiro, neve, granizo, etc).
 
 Principais funcionalidades:
 
@@ -30,7 +30,7 @@ O projeto está implantado e disponível para testes em tempo real na infraestru
 * 🐍 **Python 3.13**
 * ⚡ **FastAPI** – Framework web para exposição da API REST.
 * 🦜 **LangChain + LangChain-OpenAI** – Orquestração das chamadas ao LLM (resolução de lat/long, geração de conselhos e dicas de clima).
-* 🌍 **Open-Meteo API** – Fonte de dados meteorológicos (clima atual e previsão de 7 dias).
+* 🌍 **[Open-Meteo API](https://open-meteo.com/)** – Fonte de dados meteorológicos (clima atual e previsão de 7 dias).
 * 🧱 **HTML, CSS e JavaScript puro** – Interface web (chat guiado por menu).
 * 🐳 **Docker** – Containerização da aplicação.
 * 🐙 **GitHub Actions (CI/CD)** – Build da imagem Docker (GHCR) e deploy automatizado.
