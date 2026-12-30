@@ -148,11 +148,11 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
                   llm = ChatOpenAI(
                                           #model_name="openrouter/free",
                                           #base_url="https://openrouter.ai/api/v1",
-                                          model="gpt-6-luna",                   
+                                          model="gpt-5.4-mini",                   
                                           api_key=getenv("API_KEY"),
                                           #api_key=getenv("API_KEY_OPENROUTER"),                        
                                           reasoning_effort="high", #reasoning_effort="none", # PARA O VALOR DE TEMPERATURA 0 NO GPT-6-LUNA
-                                          #temperature=0 # PARA TORNAR AS RESPOSTAS MAIS PRECISAS E MENOS CRIATIVAS, O QUE É IMPORTANTE QUANDO SE TRATA DE RESPONDER PERGUNTAS COM BASE EM DOCUMENTOS. 
+                                          temperature=0 # PARA TORNAR AS RESPOSTAS MAIS PRECISAS E MENOS CRIATIVAS, O QUE É IMPORTANTE QUANDO SE TRATA DE RESPONDER PERGUNTAS COM BASE EM DOCUMENTOS. 
                                           # GPT-6 Não aceita temperatura=0.                 
                                     )           
                   
