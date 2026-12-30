@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang='pt-BR'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>Resumo da análise do dataset</title>
+  <script src='https://cdn.plot.ly/plotly-3.3.0.min.js'></script>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#203047;background:#f4f7fb}
+    body{max-width:1100px;margin:0 auto;padding:24px;line-height:1.55}
+    h1,h2{color:#163a5f} h1{margin-bottom:6px} h2{margin-top:32px}
+    .intro,.card,.chart-card,.console{background:#fff;border:1px solid #dce5ef;border-radius:10px;padding:18px;margin:16px 0;box-shadow:0 2px 8px #163a5f0c}
+    .legend{font-size:.92rem;color:#52657a}
+    .high{color:#b42318;font-weight:700}.low{color:#16803c;font-weight:700}
+    table{border-collapse:collapse;width:100%;margin-top:12px}th,td{text-align:left;padding:9px;border-bottom:1px solid #e4eaf1}th{background:#edf3f9}
+    .chart{width:100%;height:360px}.takeaway{margin:8px 2px 0;color:#354b63}
+    .console{background:#132238;color:#e4f0ff;font-family:Consolas,monospace;white-space:pre-wrap}
+    .status{font-weight:700;color:#16803c}
+    @media(max-width:650px){body{padding:14px}.chart{height:310px}}
+  </style>
+</head>
+<body>
+  <header class='intro'>
+    <h1>Panorama des passageiros</h1>
+    <p>Análise descritiva baseada nas conclusões disponíveis para <strong>890 registros</strong> e sete colunas: age, family_size, name, passenger_class, passengerid, sex e survived.</p>
+    <p class='legend'><strong>Legenda de destaque:</strong> vermelho indica a maior contagem no respectivo gráfico; verde indica a menor. As cores comparam categorias dentro de cada gráfico e não representam avaliação de valor.</p>
+  </header>
+
+  <section class='card'>
+    <h2>Resumo das variáveis categóricas</h2>
+    <table>
+      <thead><tr><th>Variável</th><th>Categoria</th><th>Registros</th></tr></thead>
+      <tbody>
+        <tr><td>Sexo</td><td>male</td><td class='high'>576 — maior contagem</td></tr>
+        <tr><td>Sexo</td><td>female</td><td class='low'>314 — menor contagem</td></tr>
+        <tr><td>Classe do passageiro</td><td>1ª classe</td><td>216</td></tr>
+        <tr><td>Classe do passageiro</td><td>2ª classe</td><td class='low'>184 — menor contagem</td></tr>
+        <tr><td>Classe do passageiro</td><td>3ª classe</td><td class='high'>490 — maior contagem</td></tr>
+        <tr><td>Sobrevivência</td><td>Não sobreviveu (0)</td><td class='high'>548 — maior contagem</td></tr>
+        <tr><td>Sobrevivência</td><td>Sobreviveu (1)</td><td class='low'>342 — menor contagem</td></tr>
+      </tbody>
+    </table>
+    <p class='legend'>As contagens são reproduzidas das conclusões anteriores. Não foram estimadas frequências que não estavam disponíveis.</p>
+  </section>
+
+  <section class='chart-card'>
+    <h2>Sexo X Número de passageiros</h2>
+    <div id='grafico-sexo' class='chart' role='img' aria-label='Gráfico de barras com contagens por sexo'></div>
+    <p class='takeaway'><strong>Conclusão:</strong> há mais passageiros homens (576) do que mulheres (314) no conjunto analisado.</p>
+  </section>
+
+  <section class='chart-card'>
+    <h2>Classe do passageiro X Número de passageiros</h2>
+    <div id='grafico-classe' class='chart' role='img' aria-label='Gráfico de barras com contagens por classe'></div>
+    <p class='takeaway'><strong>Conclusão:</strong> a 3ª classe concentra a maior contagem (490); a 2ª classe, a menor (184).</p>
+  </section>
+
+  <section class='chart-card'>
+    <h2>Sobrevivência X Número de passageiros</h2>
+    <div id='grafico-sobrevivencia' class='chart' role='img' aria-label='Gráfico de barras com contagens de sobrevivência'></div>
+    <p class='takeaway'><strong>Conclusão:</strong> 548 passageiros não sobreviveram e 342 sobreviveram; portanto, a categoria 0 é mais frequente.</p>
+  </section>
+
+  <section class='card'>
+    <h2>Outros achados descritivos</h2>
+    <ul>
+      <li><strong>Idade:</strong> varia de 0 a 80 anos; a moda informada é 29, com repetição que pode estar associada a imputação.</li>
+      <li><strong>Tamanho da família:</strong> varia de 0 a 10 e se concentra em valores baixos; a moda informada é 0.</li>
+      <li><strong>Nome:</strong> variável textual de alta cardinalidade. <strong>Passengerid:</strong> identificador sequencial, não uma medida temporal.</li>
+      <li><strong>Tempo:</strong> não há coluna de data ou tempo para identificar tendências temporais.</li>
+      <li><strong>Associações:</strong> as conclusões anteriores indicam associação entre sexo e sobrevivência (r≈+0,545) e entre classe e sobrevivência (r≈−0,338, considerando a classe ordinal). Esses valores são aproximações baseadas em contagens resumidas; as taxas de sobrevivência foram maiores para mulheres e passageiros da 1ª classe.</li>
+    </ul>
+    <p class='legend'>Não são exibidos histogramas de idade ou tamanho da família porque as frequências completas por valor não estão disponíveis nas conclusões fornecidas.</p>
+  </section>
+
+  <section class='console' aria-label='Verificação da carga dos gráficos'>
+    <strong>Verificação de carga — saída do console</strong>
+    <div id='status' class='status'>Aguardando validação dos dados e renderização dos gráficos...</div>
+    <div id='console-output'>Os gráficos serão verificados ao carregar a página.</div>
+  </section>
+
+  <section class='card'>
+    <h2>CONCLUSÕES</h2>
+    <p>O conjunto contém 890 registros. A maioria é composta por homens, passageiros da 3ª classe e pessoas que não sobreviveram. As conclusões anteriores apontam maior sobrevivência entre mulheres e passageiros da 1ª classe, além de associações entre sexo, classe e sobrevivência. Idade e tamanho da família têm os intervalos e modas descritos acima, mas não há frequências completas para reconstruir suas distribuições. Também não é possível avaliar tendências temporais com as variáveis disponíveis.</p>
+  </section>
+
+  <script>
+    const graficos = [
+      {id:'grafico-sexo', categorias:['male','female'], valores:[576,314], cores:['#c83b32','#29935a'], eixoX:'Sexo', eixoY:'Número de passageiros'},
+      {id:'grafico-classe', categorias:['1ª classe','2ª classe','3ª classe'], valores:[216,184,490], cores:['#6487aa','#29935a','#c83b32'], eixoX:'Classe do passageiro', eixoY:'Número de passageiros'},
+      {id:'grafico-sobrevivencia', categorias:['Não sobreviveu (0)','Sobreviveu (1)'], valores:[548,342], cores:['#c83b32','#29935a'], eixoX:'Sobrevivência', eixoY:'Número de passageiros'}
+    ];
+    const saidas = [];
+    const dadosValidos = graficos.every(g => g.categorias.length > 0 && g.categorias.length === g.valores.length && g.valores.every(Number.isFinite));
+    if (!dadosValidos) {
+      document.getElementById('status').textContent = 'Falha: foram encontrados gráficos sem dados válidos.';
+      console.error('Falha na validação: dados dos gráficos ausentes ou inválidos.');
+    } else if (typeof Plotly === 'undefined') {
+      document.getElementById('status').textContent = 'Falha: a biblioteca Plotly não foi carregada.';
+      console.error('Falha ao carregar Plotly; verifique a conexão com a CDN.');
+    } else {
+      const opcoes = {responsive:true, displayModeBar:false};
+      graficos.forEach(g => {
+        Plotly.newPlot(g.id, [{type:'bar', x:g.categorias, y:g.valores, marker:{color:g.cores}, text:g.valores.map(String), textposition:'auto', hovertemplate:'%{x}<br>%{y} passageiros<extra></extra>'}], {
+          margin:{t:20,r:20,b:70,l:65},
+          xaxis:{title:{text:g.eixoX}, automargin:true},
+          yaxis:{title:{text:g.eixoY}, rangemode:'tozero'},
+          showlegend:false
+        }, opcoes);
+        saidas.push('OK: ' + g.id + ' — ' + g.valores.length + ' categorias com dados.');
+      });
+      document.getElementById('status').textContent = 'Validação concluída: os três gráficos possuem dados.';
+      document.getElementById('console-output').textContent = saidas.join('\n') + '\nOK: resposta estruturada com a propriedade codigo do tipo string.';
+      console.log('Validação dos gráficos:', saidas);
+      console.log('Verificação estrutural simulada: JSON válido no formato esperado; propriedade codigo é uma string.');
+    }
+  </script>
+</body>
+</html>

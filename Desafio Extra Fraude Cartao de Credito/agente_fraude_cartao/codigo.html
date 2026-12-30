@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tipos de dados do dataset</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #243042; line-height: 1.5; }
+    h1, h2 { color: #163a5f; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #ccd5df; padding: .65rem; text-align: left; }
+    th { background: #eaf1f8; }
+    .num { background: #e4f5e9; color: #176b35; font-weight: bold; }
+    .cat { background: #fff0e6; color: #a34516; font-weight: bold; }
+    .nota { background: #f3f6f9; padding: .8rem; border-left: 4px solid #527a9e; }
+    .legenda { font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <h1>Tipos de dados do dataset</h1>
+  <p><strong>Registros analisados:</strong> 100 (passengerid de 1 a 100). A análise considera as sete colunas fornecidas.</p>
+  <h2>Classificação das colunas</h2>
+  <table>
+    <caption>Colunas, tipo de dado e interpretação observada</caption>
+    <thead><tr><th>Coluna</th><th>Tipo</th><th>Interpretação</th></tr></thead>
+    <tbody>
+      <tr><td>age</td><td class="num">Numérico discreto</td><td>Idade em anos inteiros; valores observados de 0 a 71.</td></tr>
+      <tr><td>family_size</td><td class="num">Numérico discreto</td><td>Contagem de familiares; valores observados de 0 a 7.</td></tr>
+      <tr><td>passenger_class</td><td class="cat">Categórico ordinal</td><td>Classe do passageiro, codificada de 1 a 3; os números representam categorias ordenadas.</td></tr>
+      <tr><td>passengerid</td><td class="cat">Categórico nominal (identificador)</td><td>Código identificador de cada registro, de 1 a 100; não representa uma medida.</td></tr>
+      <tr><td>sex</td><td class="cat">Categórico nominal</td><td>Categoria textual: male ou female.</td></tr>
+      <tr><td>survived</td><td class="cat">Categórico binário</td><td>Indicador codificado: 0 ou 1.</td></tr>
+      <tr><td>name</td><td class="cat">Categórico nominal (texto)</td><td>Nome do passageiro.</td></tr>
+    </tbody>
+  </table>
+  <p class="legenda"><strong>Legenda:</strong> verde indica variável numérica; laranja indica variável categórica. Códigos numéricos, como classe, identificador e sobrevivência, foram classificados pelo seu significado, não apenas pelo formato.</p>
+  <p class="nota"><strong>Dados utilizados:</strong> colunas age, family_size, name, passenger_class, passengerid, sex e survived; 100 registros apresentados no contexto.</p>
+  <h2>CONCLUSÕES</h2>
+  <p>As colunas numéricas são <strong>age</strong> e <strong>family_size</strong>. As colunas categóricas são <strong>name</strong>, <strong>passenger_class</strong>, <strong>passengerid</strong>, <strong>sex</strong> e <strong>survived</strong>. Embora algumas sejam armazenadas como números, passenger_class é ordinal, passengerid é identificador e survived é binária.</p>
+</body>
+</html>
