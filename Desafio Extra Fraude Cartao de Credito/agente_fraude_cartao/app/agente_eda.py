@@ -121,7 +121,7 @@ def num_tokens_from_string(df:DataFrame) -> int:
     
     print('Verificando a quantidade de tokens...')
     
-    chat_tokenizer_dir = "./"
+    chat_tokenizer_dir = f"{ENV_PATH}/"
 
     tokenizer = AutoTokenizer.from_pretrained( 
             chat_tokenizer_dir, trust_remote_code=True
@@ -719,14 +719,21 @@ if __name__ == "__main__":
     from langchain_openai import ChatOpenAI 
     from os import getenv
     from dotenv import load_dotenv
+    from pathlib import Path
 
     set_debug(True)
+
+    ENV_PATH = (
+                    Path(__file__) # NÃO SERVE PARA EXECUÇÃO EM NOTEBOOKS, APENAS SCRIPTS, QUE É O NOSSO CASO. VER ÚLTIMA CÉLULA.
+                    .resolve()
+                    .parent
+                )
        
     # INICIALIZAÇÃO DO BANCO DE DADOS
-    engine = create_engine('sqlite:///./banco_de_dados/dados.db', echo=False)
+    engine = create_engine(f'sqlite:///{ENV_PATH}/banco_de_dados/dados.db', echo=False)
     
     # INTEGRAÇÃO COM A LLM
-    load_dotenv() # CARREGANDO O ARQUIVO COM A API_KEY
+    load_dotenv(dotenv_path=f"{ENV_PATH}/.env") # CARREGANDO O ARQUIVO COM A API_KEY
     
     set_llm_cache(InMemoryCache())
     
