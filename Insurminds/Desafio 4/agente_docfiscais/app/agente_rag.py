@@ -274,7 +274,8 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
                                                             as_type="event",
                                                             name="severity-event",
                                                             input={"severity": severity}
-                                                      )                                                                        
+                                                      ):
+                                                            pass                                                                    
                                                                                           
 
                                     return answer
