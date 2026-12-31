@@ -272,7 +272,7 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
                                                 if severity in ["critical", "medium"]:
                                                       with evaluation_span.start_as_current_observation(
                                                             as_type="event",
-                                                            name="severity-event"
+                                                            name="severity-event",
                                                             input={"severity": severity}
                                                       )                                                                        
                                                                                           
