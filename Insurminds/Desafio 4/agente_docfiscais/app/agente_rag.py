@@ -110,7 +110,7 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
             return reason, score, token_usage
       
 
-      with propagate_attributes( # DEFININDO OS ATRIBUTOS QUE SERÃO PROPAGADOS PARA OS SPANS FILHOS.
+      propagated_span = propagate_attributes( # DEFININDO OS ATRIBUTOS QUE SERÃO PROPAGADOS PARA OS SPANS FILHOS.
                                    # PARA QUE HAJA ESSA PROPAGAÇÃO, É NECESSÁRIO QUE EXISTA IDENTAÇÃO ENTRE O SPAN ROOT E OS SPANS FILHOS,
                                    # OU SEJA, OS SPANS FILHOS PRECISAM ESTAR DENTRO DO SPAN ROOT.
 
@@ -128,12 +128,15 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
                          "critical_thresold_score": CRITICAL_THRESOLD_SCORE
                      }
 
-      ) as propagated_span:            
+      )            
 
-            with root_span.start_as_current_observation(
+      with root_span.start_as_current_observation(
                   as_type="span",
-                  name="load-prompt"
-            ) as load_prompt_span:
+                  name="load-prompt",
+                  user_id = propagated_span.__getattribute__("user_id"),
+                  tags=propagated_span.__getattribute__("tags"),
+                  metadata=propagated_span.__getattribute__("metadata")
+      ) as load_prompt_span:
 
                   answer_prompt = load_langfuse_prompt(ANSWER_PROMPT_NAME, ANSWER_PROMPT_LABEL)
                   judge_prompt = load_langfuse_prompt(JUDGE_PROMPT_NAME, JUDGE_PROMPT_LABEL)
@@ -146,7 +149,7 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
                         output={"answer_prompt": answer_prompt, "judge_prompt": judge_prompt}
                   )                  
 
-            class AgenteRag:
+      class AgenteRag:
             
                   def __init__(self):
                                     
@@ -197,7 +200,10 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
 
                               with root_span.start_as_current_observation(
                                     as_type="generation",
-                                    name="llm-answer-generation"
+                                    name="llm-answer-generation",
+                                    user_id = propagated_span.__getattribute__("user_id"),
+                                    tags=propagated_span.__getattribute__("tags"),
+                                    metadata=propagated_span.__getattribute__("metadata")
                               ) as answer_generation_span:
                                     
                                     #output = self.__qa_chain.invoke({"question": question, "context": context})
@@ -223,7 +229,10 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
 
                                     with root_span.start_as_current_observation(
                                           as_type="span",
-                                          name="evaluation-pipeline"
+                                          name="evaluation-pipeline",
+                                          user_id = propagated_span.__getattribute__("user_id"),
+                                          tags=propagated_span.__getattribute__("tags"),
+                                          metadata=propagated_span.__getattribute__("metadata")
                                     ) as evaluation_span:
                                     
                                           with evaluation_span.start_as_current_observation(
@@ -240,7 +249,10 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
 
                                           with evaluation_span.start_as_current_observation(
                                                 as_type="span",
-                                                name="severity-calculate"
+                                                name="severity-calculate",
+                                                user_id = propagated_span.__getattribute__("user_id"),
+                                                tags=propagated_span.__getattribute__("tags"),
+                                                metadata=propagated_span.__getattribute__("metadata")
                                           ) as severity_calcute_span:
 
                                                 if judge_score < CRITICAL_THRESOLD_SCORE:
@@ -250,12 +262,19 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
                                                       severity = "medium"
 
                                                 elif judge_score > CRITICAL_THRESOLD_SCORE:
-                                                      severity = "OK"
+                                                      severity = "OK"                                                      
 
                                                 severity_calcute_span.update(
                                                       input={"judge_score": judge_score, "critical_thresold_score": CRITICAL_THRESOLD_SCORE},
                                                       output={"severity": severity}
-                                                )                                                                        
+                                                )
+
+                                                if severity in ["critical", "medium"]:
+                                                      with evaluation_span.start_as_current_observation(
+                                                            as_type="event",
+                                                            name="severity-event"
+                                                            input={"severity": severity}
+                                                      )                                                                        
                                                                                           
 
                                     return answer
