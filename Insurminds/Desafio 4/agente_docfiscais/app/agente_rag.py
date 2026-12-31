@@ -231,10 +231,10 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
                                                 name="llm-judge-answer-generation"
                                           ) as judge_answer_generation_span:
 
-                                                judge_reason, judge_score = generate_judge_answer(judge_prompt, question, ANSWER_MODEL, context)
+                                                judge_reason, judge_score, token_usage = generate_judge_answer(judge_prompt, question, answer, context)
 
                                                 judge_answer_generation_span.update(
-                                                      input={"prompt": judge_prompt, "question": question, "model_name": ANSWER_MODEL, "context": context},
+                                                      input={"prompt": judge_prompt, "question": question, "model_answer": answer, "context": context},
                                                       output={"judge_reason": judge_reason, "judge_score": judge_score}
                                                 )
 
