@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <p><a href="/#projetos">← Voltar para projetos</a></p>
+
+    <div class="detail-box">
+      <span class="card-tag">{{ project.category }}</span>
+      <h1 style="margin: 0.4rem 0 0.5rem;">{{ project.title }}</h1>
+      <p style="color: var(--text-muted); margin-top: 0;">{{ project.subtitle }}</p>
+      <p>{{ project.summary }}</p>
+      <p><strong>Impacto prático:</strong> {{ project.impact }}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Acessar demonstração</a>
+        <a class="btn btn-ghost" href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">Ver README / Código</a>
+      </div>
+    </div>
+
+    {% if project.image_url %}
+    <div class="detail-box">
+      <h2>Prévia da Interface</h2>
+      <img class="detail-preview" src="{{ project.image_url }}" alt="Interface em execução do projeto {{ project.title }}" />
+    </div>
+    {% endif %}
+
+    <div class="grid-2">
+      <div class="detail-box">
+        <h2>Arquitetura &amp; Fluxo</h2>
+        <ul>
+          {% for step in project.architecture %}
+          <li>{{ step }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="detail-box">
+        <h2>Destaques Técnicos</h2>
+        <ul>
+          {% for h in project.highlights %}
+          <li>{{ h }}</li>
+          {% endfor %}
+        </ul>
+        <p><strong>Execução local:</strong> <code>{{ project.local_run }}</code></p>
+        {% if project.api_notes %}
+        <p style="color: var(--text-soft);"><strong>Observação:</strong> {{ project.api_notes }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="detail-box">
+      <h2>Stack Completa</h2>
+      <div class="stack-list">
+        {% for tech in project.stack %}
+        <span class="stack-chip">{{ tech }}</span>
+        {% endfor %}
+      </div>
+      <p style="color: var(--text-soft); margin-top: 1rem;">
+        Fonte consolidada: {{ project.readme_source }}
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

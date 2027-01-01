@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title }}</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-dot"></span>
+        <span>{{ profile.name }}</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="/#projetos" class="{% if active_page == 'projects' %}active{% endif %}">Projetos</a>
+        <a href="/#competencias">Competências</a>
+        <a href="/curriculo" class="{% if active_page == 'resume' %}active{% endif %}">Currículo</a>
+        <a href="{{ profile.cv_download_url }}">Baixar CV</a>
+        <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>{{ profile.full_name }}</strong> · {{ profile.location }}
+      </div>
+      <div>
+        <a href="{{ profile.cv_download_url }}">Baixar CV</a> ·
+        <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js" defer></script>
+</body>
+</html>

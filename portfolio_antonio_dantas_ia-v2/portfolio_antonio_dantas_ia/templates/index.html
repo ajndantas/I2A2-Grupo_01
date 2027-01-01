@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">IA Generativa · RAG · OCR · FastAPI · GCP Cloud Run</span>
+    <h1>{{ profile.headline }}</h1>
+    <p>{{ profile.summary }}</p>
+
+    <div class="role-pills">
+      {% for role in profile.roles %}
+      <span class="pill">{{ role }}</span>
+      {% endfor %}
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projetos">Ver projetos em produção</a>
+      <a class="btn btn-ghost" href="/curriculo">Currículo &amp; Experiência</a>
+      <a class="btn btn-ghost" href="{{ profile.cv_download_url }}">Baixar CV (.docx)</a>
+      <button class="btn btn-ghost" type="button" data-copy-email="{{ profile.email }}">Copiar e-mail</button>
+    </div>
+  </div>
+</section>
+
+<section id="projetos" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Projetos em Destaque</h2>
+        <p>Soluções com demonstrações ativas, documentação técnica e pipeline de deploy.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filtrar projetos por tecnologia">
+      <button class="filter-btn active" type="button" data-filter="all">Todos</button>
+      <button class="filter-btn" type="button" data-filter="FastAPI">FastAPI</button>
+      <button class="filter-btn" type="button" data-filter="RAG">RAG / FAISS</button>
+      <button class="filter-btn" type="button" data-filter="OCR">OCR / OpenCV</button>
+      <button class="filter-btn" type="button" data-filter="LangChain">LangChain</button>
+    </div>
+
+    <div class="grid-3">
+      {% for project in profile.projects %}
+      <article class="card" data-project-card data-stack="{{ project.stack | join(', ') }}">
+        {% if project.image_url %}
+        <img class="card-thumb" src="{{ project.image_url }}" alt="Interface do projeto {{ project.title }}" loading="lazy" />
+        {% endif %}
+        <span class="card-tag">{{ project.category }}</span>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.summary }}</p>
+        <p><strong>Impacto:</strong> {{ project.impact }}</p>
+
+        <div class="stack-list">
+          {% for tech in project.stack[:5] %}
+          <span class="stack-chip">{{ tech }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="card-actions">
+          <a class="btn btn-primary" href="/projetos/{{ project.slug }}">Detalhes técnicos</a>
+          <a class="btn btn-ghost" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Demo</a>
+          <a class="btn btn-ghost" href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">Repo</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="competencias" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Competências Técnicas &amp; Core Stack</h2>
+        <p>Organização por camada para facilitar triagem técnica e arquitetural.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      {% for group, items in profile.skills.items() %}
+      <article class="card">
+        <span class="card-tag">{{ group }}</span>
+        <div class="stack-list">
+          {% for item in items %}
+          <span class="stack-chip">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Diretrizes do Portfólio</h2>
+        <p>Critérios aplicados na concepção, validação e entrega dos sistemas.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      {% for item in profile.principles %}
+      <article class="card">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

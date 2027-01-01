@@ -1,0 +1,1 @@
+"""Rotas FastAPI do portfólio."""
