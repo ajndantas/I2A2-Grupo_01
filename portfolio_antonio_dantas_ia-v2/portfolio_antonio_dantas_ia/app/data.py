@@ -222,7 +222,8 @@ def get_profile_data() -> ProfileData:
     return ProfileData(
         name="Antonio Dantas",
         full_name="Antonio João Nascimento Dantas",
-        headline="Engenheiro de IA Generativa & Software com 18+ anos em sistemas críticos",
+        headline="Portfólio de Inteligência Artificial",
+        #headline="Engenheiro de IA Generativa & Software com 18+ anos em sistemas críticos",
         roles=[
             "Engenheiro de IA Generativa",
             "LLM Engineer",
