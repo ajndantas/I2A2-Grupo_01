@@ -72,14 +72,14 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
 
             usagemetadata = response.usage_metadata
 
-            total_input_tokens = usagemetadata["input_tokens"]
-            total_output_tokens = usagemetadata["output_tokens"]
+            input_tokens = usagemetadata["input_tokens"]
+            output_tokens = usagemetadata["output_tokens"]
 
             total_tokens = usagemetadata["total_tokens"]
 
             token_usage = {
-                  "total_input_tokens": total_input_tokens,
-                  "total_output_tokens": total_output_tokens,
+                  "input_tokens": input_tokens,
+                  "output_tokens": output_tokens,
                   "total_tokens": total_tokens
             }
 
@@ -96,11 +96,50 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
 
             return prompt_client.prompt # O PROMPT DE AVALIAÇÃO É O PROMPT DO fSISTEMA. PARA QUE O PROMPT APAREÇA NA UI.
       
+      
+      def generate_model_answer(prompt: str, question: str, context: str) -> tuple:
+
+            from langchain_openai import ChatOpenAI 
+            from langchain_core.prompts import PromptTemplate
+            from langchain_core.output_parsers import JsonOutputParser
+            import json
+
+            template = prompt            
+            
+            parseador = JsonOutputParser(pydantic_object=OutputSchema)
+                       
+            prompt_template = PromptTemplate(
+                                                template=template,
+                                                input_variables=["context", "question"],
+                                                partial_variables={"formatador da saida":  parseador.get_format_instructions()} # O PARSEADOR VAI SER INJETADO NO PROMPT TEMPLATE PARA SER USADO DENTRO DO TEMPLATE DE PROMPT, O QUE PERMITE QUE O LLM FORMATE A RESPOSTA DE ACORDO COM O ESQUEMA DEFINIDO PELO PARSEADOR.                                                                          
+                                            )
+           
+            llm = ChatOpenAI(
+                                    #model_name="openrouter/free",
+                                    #base_url="https://openrouter.ai/api/v1",
+                                    model=ANSWER_MODEL,                   
+                                    api_key=getenv("API_KEY"),
+                                    #api_key=getenv("API_KEY_OPENROUTER"),                        
+                                    reasoning_effort="high", #reasoning_effort="none", # PARA O VALOR DE TEMPERATURA 0 NO GPT-6-LUNA
+                                    temperature=0 # PARA TORNAR AS RESPOSTAS MAIS PRECISAS E MENOS CRIATIVAS, O QUE É IMPORTANTE QUANDO SE TRATA DE RESPONDER PERGUNTAS COM BASE EM DOCUMENTOS. 
+                                    # GPT-6 Não aceita temperatura=0.                 
+                              )           
+            
+           
+            response = (prompt_template |llm).invoke({"question": question, "context": context}, config={"callbacks": [langfuse_handler]})
+            
+            token_usage = get_token_usage(response)
+            
+            output = parseador.parse(response.content) # O PARSEADOR VAI PEGAR A RESPOSTA DO LLM E TRANSFORMAR EM UM OBJETO PYDANTIC, 
+                                                       # O QUE PERMITE QUE A RESPOSTA SEJA VALIDADA DE ACORDO COM O ESQUEMA DEFINIDO PELO PARSEADOR.
+
+            answer = json.dumps(output, indent=2, ensure_ascii=False)
+
+            return answer, token_usage
+      
 
       def generate_judge_answer(prompt: str, question: str, model_answer: str, context: dict) -> tuple:
-
-            langfuse_handler = CallbackHandler() # O CALLBACK DO LANGFUSE VAI CAPTURAR TODOS OS ARGUMENTOS DENTRO DE CHAMADA AO MODELO E ENVIAR PARA O LANGFUSE.
-
+            
             # CHAMANDO O MODELO
             template = ChatPromptTemplate.from_messages([
                         ("system", prompt),
@@ -152,126 +191,95 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
                   # -------------------------------------------------------
                   self.__set_memory() # ATIVA O CACHE DO LANGCHAIN
 
-                  # TÉCNICA DE LAZY IMPORTING PARA CARREGAR AS DEPENDÊNCIAS APENAS QUANDO FOR NECESSÁRIO, O QUE PODE MELHORAR A PERFORMANCE DO PROGRAMA.
-                  from langchain_openai import ChatOpenAI 
-                  from langchain_core.prompts import PromptTemplate
-                  from langchain_core.output_parsers import JsonOutputParser
-
-                  template = answer_prompt
-
-                  parseador = JsonOutputParser(pydantic_object=OutputSchema)
-
-                  prompt_template = PromptTemplate(
-                                                      template=template,
-                                                      input_variables=["context", "question"],
-                                                      partial_variables={"formatador da saida":  parseador.get_format_instructions()} # O PARSEADOR VAI SER INJETADO NO PROMPT TEMPLATE PARA SER USADO DENTRO DO TEMPLATE DE PROMPT, O QUE PERMITE QUE O LLM FORMATE A RESPOSTA DE ACORDO COM O ESQUEMA DEFINIDO PELO PARSEADOR.                                                                          
-                                                  )
-
-                  llm = ChatOpenAI(
-                                          #model_name="openrouter/free",
-                                          #base_url="https://openrouter.ai/api/v1",
-                                          model=ANSWER_MODEL,                   
-                                          api_key=getenv("API_KEY"),
-                                          #api_key=getenv("API_KEY_OPENROUTER"),                        
-                                          reasoning_effort="high", #reasoning_effort="none", # PARA O VALOR DE TEMPERATURA 0 NO GPT-6-LUNA
-                                          temperature=0 # PARA TORNAR AS RESPOSTAS MAIS PRECISAS E MENOS CRIATIVAS, O QUE É IMPORTANTE QUANDO SE TRATA DE RESPONDER PERGUNTAS COM BASE EM DOCUMENTOS. 
-                                          # GPT-6 Não aceita temperatura=0.                 
-                                    )           
-                  
-
-                  self.__qa_chain = prompt_template | llm | parseador
 
             def query(self, question: str, context: dict) -> str:      
                   
                   import json
-                  from langchain_core.exceptions import OutputParserException
-
-                  #with open(f"{ENV_PATH}/rag_docs/extracted_text.txt", "r", encoding="utf-8") as f:
-                  #    context = f.read()               
+                  from langchain_core.exceptions import OutputParserException                                 
 
                   try: 
 
                         with propagate_attributes(**span_attributes), root_span.start_as_current_observation(
                               as_type="generation",
                               name="llm-answer-generation"
-                        ) as answer_generation_span:
-                              
-                              #output = self.__qa_chain.invoke({"question": question, "context": context})
-                              output = self.__qa_chain.invoke(
-                                                                  {
-                                                                        "question": question, 
-                                                                        "context": context
-                                                                  },
+                        ) as answer_generation_span:                      
 
-                                                                  config={"callbacks": [langfuse_handler]}
-                                                            ) 
-                              
-                              print("Saída: \n",output)
+                              answer, token_usage = generate_model_answer(answer_prompt, question, context)                              
 
-                              answer = ""
-                              
-                              answer = json.dumps(output, indent=2, ensure_ascii=True)
+                              # DADOS OBTIDOS DO LANGFUSE
+                              #
+                              # MODELO GPT-5.4-MINI: CUSTO DE ENTRADA DO MODELO DE RESPOSTA = 0.000000750 USD POR TOKEN
+                              # MODELO GPT-5.4-MINI: CUSTO DE SAÍDA DO MODELO DE RESPOSTA = 0.000004500 USD POR TOKEN
+                              model_input_cost = token_usage["input_tokens"] * 0.000000750 # CUSTO DE ENTRADA DO MODELO DE RESPOSTA
+                              model_output_cost = token_usage["output_tokens"] * 0.000004500 # CUSTO DE SAÍDA DO MODELO DE RESPOSTA
 
                               answer_generation_span.update(
                                                                   input={"question": question, "context": context},
-                                                                  output={"answer": answer}
+                                                                  output={"answer": json.loads(answer)["answer"]},
+                                                                  usage_details={ # EXIBE O USO DE TOKENS NA UI DO LANGFUSE PARA ESSE SPAN DE GERAÇÃO
+                                                                         "input_tokens": token_usage["input_tokens"], 
+                                                                         "output_tokens": token_usage["output_tokens"], 
+                                                                         "total_tokens": token_usage["total_tokens"]
+                                                                  },
+                                                                  # EXIBE O CUSTO DE USO DO MODELO NA UI DO LANGFUSE PARA ESSE SPAN DE GERAÇÃO
+                                                                  cost_details={"input_cost": model_input_cost, "output_cost": model_output_cost, "total_cost": model_input_cost + model_output_cost}
                                                             )
-
+                        
                         with propagate_attributes(**span_attributes), root_span.start_as_current_observation(
                               as_type="span",
-                              name="evaluation-pipeline"
+                              name="evaluation"
                         ) as evaluation_span:
-                              
-                              with evaluation_span.start_as_current_observation(
-                                    as_type="generation",
-                                    name="llm-judge-answer-generation"
-                              ) as judge_answer_generation_span:
-
-                                    judge_reason, judge_score, token_usage = generate_judge_answer(judge_prompt, question, answer, context)
-
-                                    judge_answer_generation_span.update(
-                                          input={"prompt": judge_prompt, "question": question, "model_answer": answer, "context": context},
-                                          output={"judge_reason": judge_reason, "judge_score": judge_score}
-                                    )
 
                               with evaluation_span.start_as_current_observation(
-                                    as_type="span",
-                                    name="severity-calculate",
-                              ) as severity_calcute_span:
+                                          as_type="generation",
+                                          name="llm-judge-answer-generation"
+                                    ) as judge_answer_generation_span:
 
-                                    if judge_score < CRITICAL_THRESOLD_SCORE:
-                                          severity = "critical"
+                                          judge_reason, judge_score, token_usage = generate_judge_answer(judge_prompt, question, json.loads(answer)["answer"], context)
 
-                                    elif judge_score == CRITICAL_THRESOLD_SCORE:
-                                          severity = "medium"
+                                          judge_answer_generation_span.update(
+                                                input={"prompt": judge_prompt, "question": question, "model_answer": json.loads(answer)["answer"], "context": context},
+                                                output={"judge_reason": judge_reason, "judge_score": judge_score}
+                                          )
 
-                                    elif judge_score > CRITICAL_THRESOLD_SCORE:
-                                          severity = "OK"                                                      
+                              with evaluation_span.start_as_current_observation(
+                                          as_type="span",
+                                          name="severity-calculate",
+                                    ) as severity_calcute_span:
 
-                                    severity_calcute_span.update(
-                                          input={"judge_score": judge_score, "critical_thresold_score": CRITICAL_THRESOLD_SCORE},
-                                          output={"severity": severity}
-                                    )
+                                          if judge_score < CRITICAL_THRESOLD_SCORE:
+                                                severity = "critical"
 
-                                    if severity in ["critical", "medium"]:
-                                          with evaluation_span.start_as_current_observation(
-                                                as_type="event",
-                                                name="severity-event",
-                                                input={"severity": severity}
-                                          ):
-                                                pass                                                                    
+                                          elif judge_score == CRITICAL_THRESOLD_SCORE:
+                                                severity = "medium"
 
-                              evaluation_span.update(
-                                    input={"question":question, "model_answer": answer, "context": context, "judge_score": judge_score, "critical_thresold_score": CRITICAL_THRESOLD_SCORE},
-                                    output={"severity": severity, "judge_reason": judge_reason}
-                              )                                                
+                                          elif judge_score > CRITICAL_THRESOLD_SCORE:
+                                                severity = "OK"                                                      
+
+                                          severity_calcute_span.update(
+                                                input={"judge_score": judge_score, "critical_thresold_score": CRITICAL_THRESOLD_SCORE},
+                                                output={"severity": severity}
+                                          )
+
+                              if severity in ["critical", "medium"]:
+                                    with evaluation_span.start_as_current_observation(
+                                          as_type="event",
+                                          name="severity-event",
+                                          input={"severity": severity}
+                                    ):
+                                          pass
+
+                        root_span.update(
+                                          input={"question": question, "model_answer": json.loads(answer)["answer"], "context": context, "judge_score": judge_score, "critical_thresold_score": CRITICAL_THRESOLD_SCORE},
+                                          output={"severity": severity, "judge_reason": judge_reason}
+                                        )                  
 
                         return answer
                               
 
                   except (json.JSONDecodeError, OutputParserException) as e:
                         # TENTA EXTRAIR O JSON DE DENTRO DA RESPOSTA USANDO EXPRESSÃO REGULAR
-                        match = re.search(r"\{.*?\}", str(output), re.DOTALL) # A FLAG re.DOTALL 
+                        match = re.search(r"\{.*?\}", str(answer), re.DOTALL) # A FLAG re.DOTALL 
                                                                               # PERMITE QUE O PONTO (.) NA EXPRESSÃO REGULAR 
                                                                               # CORRESPONDA A QUALQUER CARACTERE, INCLUINDO 
                                                                               # QUEBRAS DE LINHA, O QUE É ÚTIL PARA EXTRAIR JSONS 
@@ -281,46 +289,50 @@ with client.start_as_current_observation( # INICIANDO COM A OBSERVAÇÃO PARA CR
                         else:
                               # SE NÃO ENCONTRAR JSON, CRIA UMA ESTRUTURA PADRÃO
                               result = {
-                                    "pergunta": question,
-                                    "resposta": str(output['resposta']),
-                                    "tipo": "text"
+                                    "answer": "Desculpe, não tenho informações suficientes para responder a essa pergunta",
+                                    "type": "text"
                               }
 
-                              return result                
-                  
+                              root_span.update(
+                                                input={"question": question, "model_answer": result["answer"], "context": context, "judge_score": judge_score, "critical_thresold_score": CRITICAL_THRESOLD_SCORE},
+                                                output={"severity": severity, "judge_reason": judge_reason}
+                                              )
 
+                              return result           
+                  
+                  
             def __set_memory(self):
 
                   cache = InMemoryCache()
 
                   set_llm_cache(cache) 
-                  print("Memória personalizada ativada para iniciar uma nova conversa com um histórico específico.\n")
-
-      
-      root_span.update()
+                  print("Memória personalizada ativada para iniciar uma nova conversa com um histórico específico.\n")      
+             
 
       client.flush() # PARA GARANTIR QUE NÃO VAMOS PERDER NENHUM DADO ANTES DE TERMINAR A APLICAÇÃO OU EM CASO DE ERRO.
                      # E QUE TUDO SERÁ ENVIADO PARA A STORAGE, PARA SER CONSUMIDO NA UI
 
 
-if __name__ == "__main__":
+      if __name__ == "__main__":
 
-      inicio = time() # Marca o tempo inicial
+            inicio = time() # Marca o tempo inicial
 
-      agente = AgenteRag() # INICIA O AGENTE COM O CACHE ATIVO PARA APROVEITAR O BANCO DE DADOS VETORIAL JÁ CRIADO. SE O CACHE ESTIVER DESATIVADO, O BANCO DE DADOS VETORIAL VAI SER RECRIADO DO ZERO, O QUE PODE DEMORAR MUITO MAIS PARA RESPONDER A PRIMEIRA PERGUNTA.
+            agente = AgenteRag() # INICIA O AGENTE COM O CACHE ATIVO PARA APROVEITAR O BANCO DE DADOS VETORIAL JÁ CRIADO. SE O CACHE ESTIVER DESATIVADO, O BANCO DE DADOS VETORIAL VAI SER RECRIADO DO ZERO, O QUE PODE DEMORAR MUITO MAIS PARA RESPONDER A PRIMEIRA PERGUNTA.
 
-      # PERGUNTAS PARA TESTAR O AGENTE
-      """     print(agente.query("Não encontrei um seguro que eu contratei. O que fazer?"),"\n")
-      fim = time() # Marca o tempo final
-      #print(f"\nTempo total de execução: {fim - inicio:.2f} segundos\n")
+            # PERGUNTAS PARA TESTAR O AGENTE
+            """     print(agente.query("Não encontrei um seguro que eu contratei. O que fazer?"),"\n")
+            fim = time() # Marca o tempo final
+            #print(f"\nTempo total de execução: {fim - inicio:.2f} segundos\n")
 
-      inicio = time() # Marca o tempo inicial
-      print(agente.query("Como devo proceder caso tenha meu celular roubado ?"),"\n")
-      fim = time() # Marca o tempo final
-      #print(f"\nTempo total de execução: {fim - inicio:.2f} segundos\n") """
+            inicio = time() # Marca o tempo inicial
+            print(agente.query("Como devo proceder caso tenha meu celular roubado ?"),"\n")
+            fim = time() # Marca o tempo final
+            #print(f"\nTempo total de execução: {fim - inicio:.2f} segundos\n") """
 
-      print(agente.query(question="Qual é a razão social ?", context={"filename": "Testando"}))
+            print("Resposta do agente:\n", agente.query(question="Qual é a razão social ?", context={"filename": "Testando"}))
 
-      fim = time() # Marca o tempo final
+            fim = time() # Marca o tempo final
+            
+            client.flush()
 
-      print(f"\nTempo total de execução: {fim - inicio:.2f} segundos\n")
+            print(f"\nTempo total de execução: {fim - inicio:.2f} segundos\n")
