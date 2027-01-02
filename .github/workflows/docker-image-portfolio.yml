@@ -1,0 +1,63 @@
+name: Docker Image & Cloud Run Deploy portfolio
+
+on:
+  push:
+    branches: [ "master" ]
+    paths: 
+      - 'portfolio_antonio_dantas_ia-v2/portfolio_antonio_dantas_ia/app/**'
+      - 'portfolio_antonio_dantas_ia-v2/portfolio_antonio_dantas_ia/frontend/**'
+      - 'portfolio_antonio_dantas_ia-v2/portfolio_antonio_dantas_ia/requirements.txt'
+      - 'portfolio_antonio_dantas_ia-v2/portfolio_antonio_dantas_ia/Dockerfile'
+      - '.github/workflows/docker-image-portfolio.yml'  
+
+    workflow_dispatch: # Permite que o workflow seja disparado manualmente na aba Actions do GitHub    
+
+env:
+  PROJECT_ID: n8n-meus-ensinamentos   # Substitua pelo ID do seu projeto no GCP
+  PORT: 8005                          # Porta onde a aplicação vai rodar dentro do container. 
+                                      # que é a porta padrão de entrada do Cloud Run. 
+  REGION: us-central1                 # Região do GCP (ex: São Paulo ou us-central1)
+  SERVICE_NAME: portfolio             # Nome que o serviço terá no Cloud Run
+  REPO_NAME: portfolio                # Nome do seu repositório no Artifact Registry. Deve ser criado previamente no GCP.
+  GHIMAGE_ID: ghcr.io/${{ github.repository_owner }}/portfolio
+  TAG: latest #TAG=$(date +%Y%m%d%H%M%S)
+
+
+jobs:
+
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Log de login no GHCR para poder fazer o push da imagem
+      - name: Log in to GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Build the Docker image
+        run: |
+          docker build -t ${{ env.GHIMAGE_ID }}:${{ env.TAG }} "portfolio_antonio_dantas_ia-v2/portfolio_antonio_dantas_ia/" # PEGA O DOCKERFILE AQUI
+          docker push ${{ env.GHIMAGE_ID }}:${{ env.TAG }}
+      
+      # Autenticação no GCP para poder comandar o Cloud Run
+      - name: Google Auth
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }} # Crie esse Secret no GitHub com o JSON da sua Service Account
+
+      - name: Set up Cloud SDK - gcloud CLI
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Deploy to Cloud Run from GHCR to Artifact Registry Proxy
+        run: |
+          gcloud run deploy ${{ env.SERVICE_NAME }} \
+            --port=${{ env.PORT }} \
+            --image="${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPO_NAME }}/${{ github.repository_owner }}/${{ env.SERVICE_NAME }}:${{ env.TAG }}" \
+            --region=${{ env.REGION }} \
+            --platform=managed \
+            --allow-unauthenticated \            
+            --memory=1Gi
+            
