@@ -55,20 +55,7 @@ As variáveis de ambiente são geridas de forma segura e persistente através de
 
 ### GitHub Secrets (CI/CD)
 
-A chave sensível (`API_KEY`) é armazenada nos **GitHub Secrets**. Durante o build, é passada como `--build-arg`.
-
----
-
-## 🐳 Execução com Docker
-
-### 1️⃣ Configuração
-
-* **Imagem Base:** Python 3.13-slim.
-* **Modelos:** Embeddings baixados localmente via `huggingface_models_download.py` para otimizar performance.
-
-### 2️⃣ Variáveis Necessárias
-
-* `API_KEY`: Comunicação com LLMs.
+A chave sensível (`API_KEY`) é armazenada nos **GitHub Secrets**. 
 
 ---
 
