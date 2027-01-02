@@ -15,7 +15,7 @@ class ProfileData(BaseModel):
     headline: str
     roles: List[str]
     location: str
-    phone: str
+    #phone: str
     email: str
     linkedin: str
     #github: str

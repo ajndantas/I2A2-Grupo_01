@@ -231,7 +231,7 @@ def get_profile_data() -> ProfileData:
             "Engenheiro de Software",
         ],
         location="Rio de Janeiro, RJ",
-        phone="(21) 9 8801-4099",
+        #phone="(21) 9 8801-4099",
         email="antonio.dantas@gmail.com",
         linkedin="https://www.linkedin.com/in/antoniodantasia/",
         #github="https://github.com/ajndantas",
