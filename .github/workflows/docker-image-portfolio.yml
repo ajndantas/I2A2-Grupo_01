@@ -10,7 +10,7 @@ on:
       - 'portfolio_antonio_dantas_ia-v2/portfolio_antonio_dantas_ia/Dockerfile'
       - '.github/workflows/docker-image-portfolio.yml'  
 
-    workflow_dispatch: # Permite que o workflow seja disparado manualmente na aba Actions do GitHub    
+  workflow_dispatch: # Permite que o workflow seja disparado manualmente na aba Actions do GitHub    
 
 env:
   PROJECT_ID: n8n-meus-ensinamentos   # Substitua pelo ID do seu projeto no GCP
