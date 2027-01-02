@@ -59,19 +59,6 @@ A chave sensível (`API_KEY`) é armazenada nos **GitHub Secrets**. Durante o bu
 
 ---
 
-## 🐳 Execução com Docker
-
-### 1️⃣ Configuração
-
-* **Imagem Base:** Python 3.13-slim.
-* **Modelos:** Embeddings baixados localmente via `huggingface_models_download.py` para otimizar performance.
-
-### 2️⃣ Variáveis Necessárias
-
-* `API_KEY`: Comunicação com LLMs.
-
----
-
 # 💻 Implantação Local
 
 Caso deseje executar o projeto localmente para fins de desenvolvimento, testes ou estudos, siga os passos abaixo.
