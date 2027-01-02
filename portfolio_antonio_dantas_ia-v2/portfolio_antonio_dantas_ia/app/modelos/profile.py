@@ -18,10 +18,11 @@ class ProfileData(BaseModel):
     phone: str
     email: str
     linkedin: str
-    github: str
+    #github: str
     portfolio_short_url: str
-    cv_download_url: Optional[str] = "/download-cv"
+    cv_download_url: Optional[str]
     summary: str
+    summary_short: str
     languages: List[str]
     skills: Dict[str, List[str]]
     principles: List[PrincipleItem] = Field(default_factory=list)

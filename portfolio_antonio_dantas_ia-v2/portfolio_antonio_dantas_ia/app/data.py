@@ -234,9 +234,13 @@ def get_profile_data() -> ProfileData:
         phone="(21) 9 8801-4099",
         email="antonio.dantas@gmail.com",
         linkedin="https://www.linkedin.com/in/antoniodantasia/",
-        github="https://github.com/ajndantas",
+        #github="https://github.com/ajndantas",
         portfolio_short_url="https://tinyurl.com/antoniodantasia",
-        cv_download_url="/download-cv",
+        #cv_download_url="/download-cv",
+        cv_download_url="https://docs.google.com/document/d/17CrjRCgVTaW6qN3iaqZH9zZIbn570ShU/edit?usp=sharing&ouid=107734536976485800540&rtpof=true&sd=true",
+        summary_short=(
+            "Engenheiro de IA Generativa & Software com 18+ anos em sistemas críticos"
+        ),
         summary=(
             "Engenheiro de Software com mais de 18 anos de atuação técnica em desenvolvimento, "
             "integração de sistemas, bancos de dados e automação, com foco em IA Generativa, "
