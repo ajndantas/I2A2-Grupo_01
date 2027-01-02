@@ -11,7 +11,6 @@ Este projeto usa **Inteligência Artificial (LLMs)** com **LangChain**, **OpenAI
 Sem instalar nada:
 👉 [Acesse a versão online](https://agente-nfs-574973424283.us-central1.run.app)
 
-
 ![1796742209929](image/README/1796742209929.png)
 
 ---
@@ -64,9 +63,9 @@ O deploy é automatizado pelo workflow [**`docker-image-agente_nfs.yml`**](https
 │       ├── api.js                 # Chamadas HTTP ao backend
 │       └── app.js                 # Comportamento da interface
 ├── requirements.txt               # Dependências Python
-├── Dockerfile                     # Imagem Docker (porta 8004)
+├── Dockerfile                     # Imagem Docker (porta 8000)
 └── .github/workflows/
-    └── docker-image-cotejo.yml    # CI/CD: GHCR + Cloud Run
+    └── docker-image-agente_nfs.yml    # CI/CD: GHCR + Cloud Run
 ```
 
 ## 🧩 Requisitos
@@ -104,10 +103,8 @@ O deploy é automatizado pelo workflow [**`docker-image-agente_nfs.yml`**](https
 
    * No Windows, o `python-magic` precisa da biblioteca nativa. Depois de instalar o `requirements.txt`, instale também:
      ```powershell
-     pip install python-magic-bin
+     pip install python-magic-bin🐧 Linux (Debian/Ubuntu)
      ```
-
-#### 🐧 Linux (Debian/Ubuntu)
 
 ```bash
 sudo apt-get update
