@@ -58,6 +58,5 @@ jobs:
             --image="${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPO_NAME }}/${{ github.repository_owner }}/${{ env.SERVICE_NAME }}:${{ env.TAG }}" \
             --region=${{ env.REGION }} \
             --platform=managed \
-            --allow-unauthenticated \            
+            --allow-unauthenticated \
             --memory=1Gi
-            
